@@ -1,0 +1,17 @@
+# Python 3.12 (Apple Silicon or Intel Mac). Install with ./install.sh
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+PyYAML==6.0.4
+requests==2.34.2
+librosa==1.0.1
+numba==0.68.1
+soundfile==0.14.0
+pyloudnorm==0.2.0
+onnxruntime==1.32.0
+rembg==2.0.92
+pywebview==6.2.1
+pyobjc-core==13.1
+pyobjc-framework-WebKit==13.1
+py2app==0.28.10

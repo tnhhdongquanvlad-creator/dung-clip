@@ -1,0 +1,102 @@
+{
+ "whoosh": {
+  "id": "sfx-fs60013",
+  "file": "assets/sfx/whoosh.mp3",
+  "title": "Rush 02",
+  "dur": 0.426,
+  "lufs": -18,
+  "peak": -3.6,
+  "sha_ok": true,
+  "source": "https://edit.trysometh.ing/media/sfx/whoosh/whoosh-rush-02.mp3?download=1"
+ },
+ "swoosh": {
+  "id": "sfx-3091d8c0a7",
+  "file": "assets/sfx/swoosh.wav",
+  "title": "Whoosh Pass 24",
+  "dur": 0.766,
+  "lufs": -19.1,
+  "peak": -3.2,
+  "sha_ok": true,
+  "source": "https://edit.trysometh.ing/media/sfx/whoosh/whoosh-whoosh-pass-24.wav?download=1"
+ },
+ "whip": {
+  "id": "sfx-mi568957",
+  "file": "assets/sfx/whip.mp3",
+  "title": "Air Wosh 01",
+  "dur": 1.176,
+  "lufs": -11.8,
+  "peak": -2.9,
+  "sha_ok": true,
+  "source": "https://edit.trysometh.ing/media/sfx/whoosh/whoosh-air-wosh-01.mp3?download=1"
+ },
+ "swipe": {
+  "id": "sfx-941e6c1d70",
+  "file": "assets/sfx/swipe.wav",
+  "title": "Light Glide Speeding 01",
+  "dur": 0.343,
+  "lufs": null,
+  "peak": -24.7,
+  "sha_ok": true,
+  "source": "https://edit.trysometh.ing/media/sfx/whoosh/whoosh-light-glide-speeding-01.wav?download=1"
+ },
+ "pop": {
+  "id": "sfx-mi407305",
+  "file": "assets/sfx/pop.mp3",
+  "title": "Photo Tick 01",
+  "dur": 0.441,
+  "lufs": -21.2,
+  "peak": -3.3,
+  "sha_ok": true,
+  "source": "https://edit.trysometh.ing/media/sfx/foley/foley-photo-tick-01.mp3?download=1"
+ },
+ "pop_tiny": {
+  "id": "sfx-6fe8169b67",
+  "file": "assets/sfx/pop_tiny.wav",
+  "title": "Pure Sub Fall 01",
+  "dur": 0.216,
+  "lufs": null,
+  "peak": -3.9,
+  "sha_ok": true,
+  "source": "https://edit.trysometh.ing/media/sfx/impact/impact-pure-sub-fall-01.wav?download=1"
+ },
+ "shutter": {
+  "id": "sfx-mi449184",
+  "file": "assets/sfx/shutter.mp3",
+  "title": "Aperture Snap 01",
+  "dur": 0.705,
+  "lufs": -18.9,
+  "peak": 0.6,
+  "sha_ok": true,
+  "source": "https://edit.trysometh.ing/media/sfx/foley/foley-aperture-snap-01.mp3?download=1"
+ },
+ "shutter2": {
+  "id": "sfx-mi230430",
+  "file": "assets/sfx/shutter2.mp3",
+  "title": "Snap Aperture 01",
+  "dur": 0.859,
+  "lufs": -23.5,
+  "peak": -0.7,
+  "sha_ok": true,
+  "source": "https://edit.trysometh.ing/media/sfx/foley/foley-snap-aperture-01.mp3?download=1"
+ },
+ "riser": {
+  "id": "sfx-b53e95aa3b",
+  "file": "assets/sfx/riser.mp3",
+  "title": "Fast Lift 01",
+  "dur": 1.811,
+  "lufs": -16.9,
+  "peak": -1.1,
+  "sha_ok": true,
+  "source": "https://edit.trysometh.ing/media/sfx/riser/riser-fast-lift-01.mp3?download=1"
+ },
+ "boom": {
+  "id": "sfx-7dc2103028",
+  "file": "assets/sfx/boom.wav",
+  "title": "Pure Sub Fall 02",
+  "dur": 0.804,
+  "lufs": -11.7,
+  "peak": -3.2,
+  "sha_ok": true,
+  "source": "https://edit.trysometh.ing/media/sfx/impact/impact-pure-sub-fall-02.wav?download=1"
+ }
+}

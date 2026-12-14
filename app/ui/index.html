@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dựng Clip</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- ============ start screen ============ -->
+<section id="home" class="screen">
+  <div class="home-wrap">
+    <div class="brand"><span class="logo">▶</span> Dựng Clip</div>
+    <p class="sub">Dựng video du lịch theo nhạc — chạy offline trên máy.</p>
+    <div class="new">
+      <input id="newName" placeholder="Tên dự án (VD: Khe Sanh 12-2026)">
+      <button class="primary" id="btnNew">Tạo dự án mới</button>
+    </div>
+    <h3>Dự án gần đây</h3>
+    <div id="projects" class="projects"></div>
+  </div>
+</section>
+
+<!-- ============ editor ============ -->
+<section id="editor" class="screen hidden">
+  <aside class="steps">
+    <div class="pname"><span class="logo sm">▶</span><span id="pName"></span></div>
+    <ol id="stepList">
+      <li data-step="files"><b>1</b> Footage & nhạc</li>
+      <li data-step="style"><b>2</b> Phong cách & nhạc</li>
+      <li data-step="board"><b>3</b> Video mẫu & chốt cảnh</li>
+      <li data-step="look"><b>4</b> Màu phim</li>
+      <li data-step="text"><b>5</b> Chữ</li>
+      <li data-step="export"><b>6</b> Xuất video</li>
+    </ol>
+    <button class="ghost small" id="btnHome">← Dự án khác</button>
+  </aside>
+
+  <main>
+    <!-- 1 files -->
+    <div class="pane" id="pane-files">
+      <h2>Footage & nhạc</h2>
+      <p class="hint">Kéo thả video (mp4, mov) và 1 file nhạc (mp3, m4a, wav) vào cửa sổ này, hoặc bấm chọn file.</p>
+      <div class="drop" id="dropZone">
+        <div class="drop-in">⬇︎ Thả file vào đây</div>
+        <button class="primary" id="btnPick">Chọn file…</button>
+      </div>
+      <div class="cols">
+        <div>
+          <h3>Video <span class="count" id="vCount"></span></h3>
+          <div id="fileGrid" class="file-grid"></div>
+        </div>
+        <div class="music-col">
+          <h3>Nhạc nền</h3>
+          <div id="musicCard" class="music-card empty">Chưa có nhạc</div>
+        </div>
+      </div>
+      <div class="foot"><button class="primary" data-go="style">Tiếp: Phong cách →</button></div>
+    </div>
+
+    <!-- 2 style -->
+    <div class="pane hidden" id="pane-style">
+      <h2>Phong cách & nhạc</h2>
+      <div id="styleCards" class="style-cards"></div>
+      <div class="row">
+        <label>Khung hình
+          <select id="fmt">
+            <option value="auto">Tự động theo footage</option>
+            <option value="1920x1080">Ngang 16:9</option>
+            <option value="1080x1920">Dọc 9:16 (TikTok)</option>
+          </select>
+        </label>
+        <label>Độ dài ~<b id="lenVal">24</b>s
+          <input type="range" id="len" min="16" max="32" step="1" value="24">
+        </label>
+      </div>
+      <div id="musicBox" class="music-box"></div>
+      <div class="foot"><button class="primary" data-go="board">Tiếp: Dựng video mẫu →</button></div>
+    </div>
+
+    <!-- 3 moments -->
+    <div class="pane hidden" id="pane-moments">
+      <div class="mo-top">
+        <div id="clipTabs" class="clip-tabs"></div>
+      </div>
+      <div class="mo-main">
+        <div class="player">
+          <video id="vid" preload="auto" playsinline></video>
+          <div class="scrub" id="scrub"><div class="scrub-fill" id="scrubFill"></div><div id="segs"></div><div id="marks"></div><div class="scrub-head" id="scrubHead"></div></div>
+          <div class="ctl">
+            <button class="ghost" id="bBack1" title="Lùi 1 giây (Shift+←)">⟲ 1s</button>
+            <button class="ghost" id="bBackF" title="Lùi 1 khung (←)">‹</button>
+            <button class="ghost big" id="bPlay" title="Phát/Dừng (Space)">▶</button>
+            <button class="ghost" id="bFwdF" title="Tới 1 khung (→)">›</button>
+            <button class="ghost" id="bFwd1" title="Tới 1 giây (Shift+→)">1s ⟳</button>
+            <span class="tc" id="tc">0:00.00</span>
+            <span class="spacer"></span>
+            <button class="ghost" id="bIn" title="Đặt điểm đầu (I)">⟦ Điểm đầu</button>
+            <button class="ghost" id="bOut" title="Đặt điểm cuối (O)">Điểm cuối ⟧</button>
+            <span class="sel-info" id="selInfo"></span>
+            <button class="primary" id="bAdd" title="Lấy đoạn này (Enter)">＋ Lấy đoạn này</button>
+          </div>
+          <p class="hint small">Chọn 1 đoạn: tua tới chỗ bắt đầu bấm <kbd>I</kbd> (⟦ Điểm đầu), tua tới chỗ kết thúc bấm <kbd>O</kbd> (Điểm cuối ⟧), rồi <kbd>Enter</kbd> để lấy. Đặt lại thì dấu cũ tự mất. · <kbd>Space</kbd> phát/dừng · <kbd>←</kbd><kbd>→</kbd> từng khung · <kbd>Shift</kbd>+mũi tên 1 giây.<br>Khung đầu của đoạn nên rõ mặt người, không rung — app tách nền từ khung đó.</p>
+        </div>
+      </div>
+      <div class="tray-head">
+        <b>Các đoạn đã lấy <span id="moCount"></span></b>
+        <span class="hint small" id="moNeed"></span>
+        <span class="hint small">Kéo thả để đổi thứ tự (thứ tự = thứ tự trong video) · bấm đúp để chỉnh vùng tách nền</span>
+      </div>
+      <div id="tray" class="tray"></div>
+      <div class="foot"><button class="primary" data-go="board">Tiếp: Xem trước →</button></div>
+    </div>
+
+    <!-- 4 storyboard -->
+    <div class="pane hidden" id="pane-board">
+      <h2>Video mẫu & chốt cảnh</h2>
+      <p class="hint">App tự xem hết footage, chọn khoảnh khắc và dựng video mẫu theo nhạc. <b>Bấm vào ô nào để đổi ô đó</b>: ô clip thì kéo khung tới đoạn m ưng, ô nhiều ảnh thì chọn từng ảnh.</p>
+      <div class="row">
+        <button class="primary" id="btnPlan">✨ Dựng video mẫu</button>
+        <button class="ghost" id="btnDraft">Xem bản nháp (video nhanh)</button>
+        <span class="hint" id="planInfo"></span>
+      </div>
+      <div id="board" class="board"></div>
+      <div class="foot">
+        <button class="primary" id="btnLock">✓ Chốt cảnh → Chọn màu phim</button>
+      </div>
+    </div>
+
+    <!-- 5 look -->
+    <div class="pane hidden" id="pane-look">
+      <h2>Màu phim</h2>
+      <div class="look-wrap">
+        <div id="lookGrid" class="look-grid"></div>
+        <div class="look-side">
+          <div id="lookBig" class="look-big"></div>
+          <div class="toggles">
+            <label><input type="checkbox" id="tGrain"> Hạt phim</label>
+            <label><input type="checkbox" id="tDust"> Bụi & vết xước</label>
+            <label><input type="checkbox" id="tFrame"> Viền phim bo góc</label>
+            <label class="sl">Cường độ màu <input type="range" id="tStr" min="0.3" max="1" step="0.05" value="1"></label>
+          </div>
+          <div class="lut-box">
+            <div class="ts-head"><b>LUT của m</b><span class="hint small">kéo thả file .cube vào cửa sổ, hoặc</span>
+              <button class="ghost small" id="btnLut">+ Thêm LUT</button></div>
+            <div id="lutList" class="lut-list"></div>
+            <label class="sl">Độ đậm LUT <b id="lutMixV">100%</b><input type="range" id="lutMix" min="0" max="1" step="0.05" value="1"></label>
+          </div>
+          <div class="adj-box">
+            <div class="ts-head"><b>Tự chỉnh màu</b><button class="ghost small" id="adjReset">↺ Về 0</button></div>
+            <label class="sl">Sáng <b data-av="exp">0</b><input type="range" data-adj="exp" min="-1" max="1" step="0.05" value="0"></label>
+            <label class="sl">Tương phản <b data-av="con">0</b><input type="range" data-adj="con" min="-1" max="1" step="0.05" value="0"></label>
+            <label class="sl">Bão hoà <b data-av="sat">0</b><input type="range" data-adj="sat" min="-1" max="1" step="0.05" value="0"></label>
+            <label class="sl">Lạnh ← → Ấm <b data-av="temp">0</b><input type="range" data-adj="temp" min="-1" max="1" step="0.05" value="0"></label>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><button class="primary" data-go="text">Tiếp: Chữ →</button></div>
+    </div>
+
+    <!-- 6 text -->
+    <div class="pane hidden" id="pane-text">
+      <h2>Chữ trên video</h2>
+      <p class="hint">Gõ đúng chữ m muốn hiện. Để trống = không có chữ.</p>
+      <div id="textFields" class="text-fields"></div>
+      <div class="tstyle">
+        <div class="ts-head"><b>Kiểu chữ</b><span id="tsMode" class="hint small"></span><button class="ghost small" id="tsReset">↺ Về mặc định của phong cách</button></div>
+        <h4>Phông chữ</h4>
+        <div id="tsFonts" class="ts-fonts"></div>
+        <h4>Màu chữ</h4>
+        <div id="tsColors" class="ts-colors"></div>
+        <h4>Hiệu ứng chữ</h4>
+        <div id="tsEffects" class="ts-chips"></div>
+        <div class="ts-row">
+          <label><input type="checkbox" id="tsOutline"> Viền chữ</label>
+          <label><input type="checkbox" id="tsShadow"> Bóng đổ</label>
+          <label><input type="checkbox" id="tsGlow"> Phát sáng</label>
+          <label class="sl">Cỡ chữ <input type="range" id="tsSize" min="0.6" max="1.4" step="0.05" value="1"><span id="tsSizeV"></span></label>
+          <span class="ts-pos">Vị trí <span id="tsPos" class="ts-chips"></span></span>
+        </div>
+      </div>
+      <div class="row"><button class="primary" id="btnTextPrev">▶ Xem thử chữ chạy hiệu ứng</button></div>
+      <div id="textPrev" class="text-prev"></div>
+      <div class="foot"><button class="primary" data-go="export">Tiếp: Xuất video →</button></div>
+    </div>
+
+    <!-- 7 export -->
+    <div class="pane hidden" id="pane-export">
+      <h2>Xuất video</h2>
+      <div class="export-box">
+        <p>60 khung/giây · âm lượng chuẩn TikTok (−14 LUFS). Xong sẽ tự mở để xem.</p>
+        <div class="res-pick">
+          <b>Chất lượng</b>
+          <label class="res-opt"><input type="radio" name="res" value="1080" checked><span><b>1080p Full HD</b><i>nhanh nhất · ~5–6 phút · TikTok phát tối đa 1080p</i></span></label>
+          <label class="res-opt"><input type="radio" name="res" value="1440"><span><b>2K · 1440p</b><i>nét hơn · ~12–15 phút (lần đầu thêm ~5 phút chuẩn bị video)</i></span></label>
+          <label class="res-opt"><input type="radio" name="res" value="2160"><span><b>4K · 2160p</b><i>nét nhất · ~35–45 phút (lần đầu thêm ~10 phút chuẩn bị video) · file nặng</i></span></label>
+          <p class="hint small" id="resWarn"></p>
+        </div>
+        <label><input type="checkbox" id="xNoMusic"> Thêm bản <b>không nhạc</b> (chỉ SFX) để gắn nhạc trend trong TikTok/CapCut</label>
+        <label><input type="checkbox" id="xCapcut"> Thêm <b>gói CapCut</b>: bản không nhạc, sticker tách nền PNG, lớp chữ nền trong suốt, mốc beat, file SFX</label>
+        <button class="primary big" id="btnRender">🎬 Render video</button>
+      </div>
+      <h3>Đã xuất</h3>
+      <div id="outputs" class="outputs"></div>
+    </div>
+  </main>
+</section>
+
+<!-- box editor -->
+<div id="scModal" class="modal hidden">
+  <div class="modal-card sc-card">
+    <div class="modal-head"><b id="scTitle"></b><span class="hint small" id="scSub"></span><button class="ghost small sc-x" id="scClose">✕</button></div>
+    <div id="scSlots" class="sc-slots"></div>
+    <div class="sc-main">
+      <div class="sc-clips" id="scClips"></div>
+      <div class="sc-view">
+        <video id="scVid" muted playsinline preload="auto"></video>
+        <div class="sc-scrub" id="scScrub"><div class="sc-strip" id="scStrip"></div><div class="sc-win" id="scWin"><span id="scWinT"></span></div></div>
+        <div class="row sc-ctl">
+          <span class="tc" id="scTc"></span>
+          <button class="ghost" id="scBack">◀ 1 khung</button><button class="ghost" id="scFwd">1 khung ▶</button>
+          <button class="ghost" id="scPlay">▶ Phát đoạn này</button>
+          <span class="spacer"></span>
+          <button class="ghost" id="scCancel">Huỷ</button>
+          <button class="primary" id="scSave">✓ Lưu ô này</button>
+        </div>
+        <p class="hint small" id="scHint"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="boxModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><b>Vùng tách nền</b><span class="hint small">Kéo khung bao quanh người cần tách. Ngoài khung sẽ bị bỏ.</span></div>
+    <div class="box-stage" id="boxStage"><img id="boxImg"><div id="boxRect" class="box-rect"></div></div>
+    <div class="row">
+      <label><input type="radio" name="kind" value="person"> Có người (tách nền)</label>
+      <label><input type="radio" name="kind" value="view"> Cảnh view (không tách)</label>
+      <span class="spacer"></span>
+      <button class="ghost" id="boxAuto">Tự nhận mặt</button>
+      <button class="ghost" id="boxFull">Cả khung</button>
+      <button class="ghost" id="boxCancel">Huỷ</button>
+      <button class="primary" id="boxSave">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- status bar -->
+<div id="busy" class="busy hidden">
+  <div class="busy-msg" id="busyMsg">…</div>
+  <div class="bar"><div id="busyBar"></div></div>
+  <div class="busy-eta" id="busyEta"></div>
+  <button class="ghost small" id="busyCancel">Huỷ</button>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

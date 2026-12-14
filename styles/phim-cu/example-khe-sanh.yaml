@@ -1,0 +1,77 @@
+# Vlog Khe Sanh — style "phim cũ" (retro film travel-recap intro), one full frame at a time.
+# b0-b12: big yellow title, one photo per beat behind it, each subject cut out IN FRONT of it.
+# b12-b16 (pause bar): projector break -> film strip of the trip -> double exposure.
+# b16 drop -> full-frame cutout cuts -> last frame becomes a print. Film grain throughout.
+footage: ..
+format: 1920x1080
+fps: 60
+motion_blur: 4
+music: {file: music/travel-2026-kawaiiwork.mp3, start: 0, nudge: -0.02}
+start_beat: 96
+tail: 0.2
+grade: {saturation: 0.95, contrast: 1.08, vignette: 0.26}
+film: {grain: 0.032, dust: 1.2, scratch: 0.12, tint: [0.93, 1.0, 1.05], lift: 0.035, frame: true}
+
+scenes:
+  # ---------- TITLE (b0-b12)
+  - type: bigtitle
+    beats: 12
+    every: 1
+    small: "VLOG"
+    big: "KHE SANH"
+    width: 0.8
+    y: 0.54
+    dim: 0.22
+    shots:
+      - {src: "0101", in: 2.95, box: [0.0, 0.0, 0.78, 1.0]}
+      - {src: "0126", in: 6.3}
+      - {src: "0111", in: 5.3}
+      - {src: "0113", in: 31.0, box: [0.4, 0.3, 0.72, 1.0]}
+      - {src: "0118", in: 2.8}
+      - {src: "0119", in: 4.55, box: [0.0, 0.08, 0.37, 0.78]}
+      - {src: "0157", in: 48.0}
+      - {src: "0119", in: 9.0}
+      - {src: "0154", in: 15.2, box: [0.08, 0.3, 0.68, 1.0]}
+      - {src: "0149", in: 35.2}
+      - {src: "0101", in: 6.6, box: [0.38, 0.0, 0.78, 1.0]}
+      - {src: "0126", in: 2.6}
+  # ---------- FILM BREAK (b12-b16, the music's pause bar)
+  - type: filmroll
+    beats: 4
+    shots:
+      - {src: "0126", in: 2.6}
+      - {src: "0113", in: 20.3}
+      - {src: "0157", in: 0.5}
+      - {src: "0154", in: 6.0}
+      - {src: "0140", in: 0.3}
+      - {src: "0149", in: 46.0}
+      - {src: "0113", in: 39.2}
+    double:
+      - {src: "0113", in: 36.0}
+      - {src: "0149", in: 46.0}
+  # ---------- DROP (b16) + full frame
+  - {src: "0119", in: 1.95, beats: 2, zoom: [1.08, 1.0], tr: {type: flash}, sticker: {beat: 0.4, hold: 0.6, box: [0.64, 0.3, 0.97, 0.95]}}
+  - {src: "0119", in: 6.75, beats: 1, tr: {type: pop}}
+  - {src: "0119", in: 10.2, beats: 1, tr: {type: subject_out, dir: left}}
+  - {src: "0119", in: 12.6, beats: 1, tr: {type: pop}}
+  - {src: "0118", in: 0.2, beats: 1, tr: {type: subject_out, dir: right}}
+  - {src: "0119", in: 14.8, beats: 2, tr: {type: pop}}
+  - {src: "0118", in: 3.75, beats: 2, tr: {type: subject, beats_before: 0.5, box: [0.2, 0.3, 0.8, 1.0]}}
+  - {src: "0113", in: 35.85, beats: 2, tr: {type: pop, box: [0.3, 0.3, 0.75, 1.0]}}
+  - {src: "0113", in: 42.4, beats: 2, tr: {type: pop, box: [0.28, 0.3, 0.62, 1.0]}}
+  - {src: "0157", in: 56.75, beats: 1, tr: {type: pop, box: [0.5, 0.2, 1.0, 1.0]}}
+  - {src: "0157", in: 4.0, beats: 1, tr: {type: pop}}
+  - {src: "0154", in: 14.9, beats: 2, tr: {type: subject, beats_before: 0.5, box: [0.0, 0.25, 0.7, 1.0]}}
+  - {src: "0149", in: 37.0, beats: 2, tr: {type: pop}}
+  # ---------- LAST PRINT
+  - type: print
+    src: "0149"
+    in: 49.4
+    beats: 10
+    freeze: 2
+    tr: {type: subject_out, dir: left}
+    stack:
+      - {src: "0113", in: 31.0, pos: [0.2, 0.3], rot: -8}
+      - {src: "0157", in: 48.0, pos: [0.8, 0.28], rot: 7}
+      - {src: "0154", in: 15.2, pos: [0.19, 0.73], rot: 6}
+      - {src: "0101", in: 2.95, pos: [0.81, 0.74], rot: -9}

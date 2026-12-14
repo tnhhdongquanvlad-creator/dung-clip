@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+app/build/
+app/dist/
+.DS_Store
+*.mp4
+*.mov
+work/
+out/
+# third-party sound files: install.sh downloads them from their source (assets/sfx/kit.json)
+assets/sfx/*.mp3
+assets/sfx/*.wav
+assets/sfx/old/
+# research notes pulled from EditAtlas (not needed to run)
+research/

@@ -1,0 +1,67 @@
+# Vlog Khe Sanh — style "4 ô hành trình" (EditAtlas template four-panel-journey).
+# 2x2 grid in the build (one panel swaps per beat, subject breaks out of its panel),
+# 4 shutter "photos" in the pause bar, gutters close into one frame on the drop (b16),
+# full-frame cutout cuts after, the last frame becomes a print on the stack of photos.
+footage: ..
+format: 1920x1080
+fps: 60
+motion_blur: 4
+music: {file: music/travel-2026-kawaiiwork.mp3, start: 0, nudge: -0.02}
+start_beat: 96
+tail: 0.2
+grade: {saturation: 1.1, contrast: 1.06, vignette: 0.16}
+
+scenes:
+  # ---------- GRID (b0-b16)
+  - type: grid
+    beats: 16
+    gutter: 10
+    title: {text: ["Vlog", "Khe Sanh"], beat: 0, until: 3.5, width: 0.44, y: 0.5}
+    panels:                      # TL, TR, BL, BR
+      - {src: "0101", in: 0.45}
+      - {src: "0126", in: 2.6}
+      - {src: "0157", in: 0.5}
+      - {src: "0113", in: 20.3}
+    swaps:                       # rotation TL > BR > TR > BL
+      - {beat: 2,  panel: 0, src: "0101", in: 2.95, box: [0.0, 0.0, 0.78, 1.0]}
+      - {beat: 3,  panel: 3, src: "0113", in: 25.9, box: [0.45, 0.35, 0.75, 1.0]}
+      - {beat: 4,  panel: 1, src: "0111", in: 5.3}
+      - {beat: 5,  panel: 2, src: "0126", in: 6.3}
+      - {beat: 6,  panel: 0, src: "0118", in: 2.8}
+      - {beat: 7,  panel: 3, src: "0113", in: 31.0, box: [0.4, 0.3, 0.72, 1.0]}
+      - {beat: 8,  panel: 1, src: "0119", in: 4.55, box: [0.0, 0.08, 0.37, 0.78]}
+      - {beat: 9,  panel: 2, src: "0157", in: 48.0}
+      - {beat: 10, panel: 0, src: "0119", in: 9.0}
+      - {beat: 11, panel: 3, src: "0149", in: 35.2}
+      # pause bar: the views they photographed, shutter flash + print pop
+      - {beat: 12, panel: 1, src: "0149", in: 46.0, photo: true}
+      - {beat: 13, panel: 2, src: "0140", in: 0.3, photo: true}
+      - {beat: 14, panel: 0, src: "0113", in: 39.2, photo: true}
+      - {beat: 15, panel: 3, src: "0154", in: 6.0, photo: true}
+  # ---------- DROP (b16): grid closes into the jump
+  - {src: "0119", in: 1.95, beats: 2, zoom: [1.06, 1.0], tr: {type: gutters, gutter: 10}, sticker: {beat: 0.4, hold: 0.6, box: [0.64, 0.3, 0.97, 0.95]}}
+  # ---------- FULL FRAME (b18-b36)
+  - {src: "0119", in: 6.75, beats: 1, tr: {type: pop}}
+  - {src: "0119", in: 10.2, beats: 1, tr: {type: subject_out, dir: left}}
+  - {src: "0119", in: 12.6, beats: 1, tr: {type: pop}}
+  - {src: "0118", in: 3.75, beats: 2, tr: {type: subject, beats_before: 0.5, box: [0.2, 0.3, 0.8, 1.0]}}
+  - {src: "0118", in: 0.2, beats: 1, tr: {type: subject_out, dir: right}}
+  - {src: "0119", in: 14.8, beats: 2, tr: {type: pop}}
+  - {src: "0113", in: 35.85, beats: 2, tr: {type: pop, box: [0.3, 0.3, 0.75, 1.0]}}
+  - {src: "0113", in: 42.4, beats: 2, tr: {type: pop, box: [0.28, 0.3, 0.62, 1.0]}}
+  - {src: "0157", in: 56.75, beats: 1, tr: {type: pop, box: [0.5, 0.2, 1.0, 1.0]}}
+  - {src: "0157", in: 4.0, beats: 1, tr: {type: pop}}
+  - {src: "0154", in: 15.2, beats: 2, tr: {type: subject, beats_before: 0.5, box: [0.08, 0.3, 0.68, 1.0]}}
+  - {src: "0149", in: 37.0, beats: 2, tr: {type: pop}}
+  # ---------- LAST PRINT (b36-b46)
+  - type: print
+    src: "0149"
+    in: 49.4
+    beats: 10
+    freeze: 2
+    tr: {type: subject_out, dir: left}
+    stack:
+      - {src: "0149", in: 46.0, pos: [0.2, 0.3], rot: -8}
+      - {src: "0140", in: 0.3, pos: [0.8, 0.28], rot: 7}
+      - {src: "0113", in: 39.2, pos: [0.19, 0.73], rot: 6}
+      - {src: "0154", in: 6.0, pos: [0.81, 0.74], rot: -9}

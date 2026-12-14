@@ -1,0 +1,89 @@
+# Vlog Khe Sanh — v2: denser cuts, a cutout move at every scene change.
+# Music "Travel 2026" (kawaiiwork, Pixabay) 128 BPM; video starts on beat 96 (45.06 s);
+# pause bar = b12-b16, drop = b16.
+# Cutout transitions: pop (new subject stickers in on the cut), subject (new subject pops
+# first, its world slides in), subject_out (old subject stays, new shot slashes in, subject flies off).
+footage: ..
+format: 1920x1080
+fps: 60
+motion_blur: 4
+music: {file: music/travel-2026-kawaiiwork.mp3, start: 0, nudge: -0.02}
+start_beat: 96
+tail: 0.6
+grade: {saturation: 1.1, contrast: 1.06, vignette: 0.2}
+
+scenes:
+  # ---------- BUILD (b0-b12): arrival, lifts, the hill at sunset
+  - {src: "0101", in: 0.45, beats: 1, zoom: [1.0, 1.04]}
+  - {src: "0101", in: 2.95, beats: 1, tr: {type: pop, box: [0.0, 0.0, 0.78, 1.0]}}
+  - {src: "0126", in: 2.6, beats: 1, tr: {type: subject_out, box: [0.0, 0.0, 0.78, 1.0], dir: left}}
+  - {src: "0126", in: 6.3, beats: 1, tr: {type: pop}}
+  - {src: "0101", in: 6.6, beats: 2, tr: {type: subject, beats_before: 0.5, box: [0.38, 0.0, 0.78, 1.0]}}
+  - {src: "0111", in: 5.3, beats: 2, tr: {type: subject_out, box: [0.38, 0.0, 0.78, 1.0], dir: right}}
+  - {src: "0113", in: 25.9, beats: 2, tr: {type: pop, box: [0.45, 0.35, 0.75, 1.0]}}
+  - {src: "0113", in: 31.0, beats: 2, tr: {type: subject, beats_before: 0.5, box: [0.4, 0.3, 0.72, 1.0]}}
+  # ---------- PAUSE BAR (b12-b16): hair flip freezes as a sticker
+  - src: "0113"
+    in: 35.85
+    beats: 4
+    zoom: [1.0, 1.06]
+    sticker: {beat: 0.3, hold: 3.45, box: [0.3, 0.3, 0.75, 1.0]}
+  # ---------- DROP (b16-b26): the crew on the hill
+  - {src: "0119", in: 1.95, beats: 2, tr: {type: zoom}, sticker: {beat: 0.4, hold: 0.6, box: [0.64, 0.3, 0.97, 0.95]}}
+  - {src: "0119", in: 4.55, beats: 1, tr: {type: subject, beats_before: 0.5, box: [0.0, 0.08, 0.37, 0.78]}}
+  - {src: "0119", in: 6.75, beats: 1, tr: {type: pop}}
+  - {src: "0119", in: 9.0, beats: 1, tr: {type: subject_out, dir: left}}
+  - {src: "0119", in: 10.2, beats: 1, tr: {type: pop}}
+  - {src: "0118", in: 2.8, beats: 2, tr: {type: subject, beats_before: 0.5}}
+  - {src: "0119", in: 14.8, beats: 2, tr: {type: subject_out, dir: right}}
+  # ---------- CAMERA MONTAGE (b26-b34)
+  - type: camera
+    beats: 8
+    every: 0.5
+    zoom_beats: 1.5
+    tr: {type: strips}
+    shots:
+      - {src: "0113", in: 39.2}
+      - {src: "0119", in: 12.6}
+      - {src: "0118", in: 0.2}
+      - {src: "0126", in: 13.0}
+      - {src: "0139", in: 59.0}
+      - {src: "0140", in: 0.3}
+      - {src: "0146", in: 0.6}
+      - {src: "0149", in: 37.0}
+      - {src: "0149", in: 46.0}
+      - {src: "0154", in: 6.0}
+      - {src: "0157", in: 0.5}
+      - {src: "0157", in: 36.0}
+      - {src: "0157", in: 55.8}
+  # ---------- LAKE (b34-b40)
+  - {src: "0157", in: 56.75, beats: 1}
+  - {src: "0157", in: 4.0, beats: 1, tr: {type: pop}}
+  - {src: "0157", in: 48.0, beats: 2, tr: {type: subject_out, dir: left}}
+  - {src: "0154", in: 14.9, beats: 2, tr: {type: subject, beats_before: 0.5, box: [0.0, 0.25, 0.7, 1.0]}}
+  # ---------- COLLAGE (b40-b46)
+  - type: collage
+    beats: 6
+    tr: {type: zoom}
+    bg: {src: "0113", in: 20.3}
+    pieces:
+      - {src: "0118", in: 3.75, box: [0.2, 0.3, 0.8, 1.0], beat: 0.4, from: bottom, pos: [0.22, 0.79], scale: 0.6, outline: 8, rot: -3}
+      - {src: "0119", in: 2.3, box: [0.64, 0.3, 0.97, 0.95], beat: 1.2, from: right, pos: [0.83, 0.34], scale: 0.72, outline: 8, rot: 6}
+      - {src: "0113", in: 42.4, box: [0.28, 0.3, 0.62, 1.0], beat: 2.0, from: bottom, pos: [0.52, 0.79], scale: 0.6, outline: 8}
+      - {src: "0119", in: 8.05, box: [0.6, 0.02, 0.88, 0.6], beat: 2.8, from: pop, pos: [0.16, 0.28], scale: 0.8, outline: 8, rot: -6}
+      - {src: "0154", in: 15.2, box: [0.08, 0.3, 0.68, 1.0], beat: 3.6, from: pop, pos: [0.83, 0.825], scale: 0.5, outline: 8, rot: 3}
+  # ---------- DAWN -> CLOUDS -> TITLE (b46-b58)
+  - {src: "0139", in: 19.4, beats: 2, tr: {type: flash}, bright: 0.7, sticker: {beat: 0.5, hold: 1, box: [0.1, 0.05, 0.62, 0.98]}}
+  - {src: "0149", in: 35.2, beats: 2, tr: {type: subject, beats_before: 0.5}}
+  - type: title
+    src: "0149"
+    in: 49.4
+    beats: 8
+    beat: 1.25
+    tr: {type: subject_out, dir: left}
+    mode: text
+    text: ["Vlog", "Khe Sanh"]
+    y: 0.26
+    width: 0.62
+    bg_blur: 0
+    bg_dim: 0.06
